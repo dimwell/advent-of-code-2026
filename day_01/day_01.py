@@ -4,7 +4,7 @@
 def main() -> None:
     data = {} # dictionary
 
-    with open('day_01_input.txt', 'r', encoding='utf-8') as file:
+    with open('input.txt', 'r', encoding='utf-8') as file:
         for line in file:
             n = int(line.strip())
             data[n] = data.get(n, 0) + 1
