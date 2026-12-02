@@ -7,6 +7,8 @@ I'm doing this just for fun, so some of my solutions will probably be a bit mess
 
 ## Progress
 
+Advent of Code features 12 days of puzzles, from December 1st through December 12th, and each puzzle has two parts. You get a gold star for finishing each part. Here's a summary of my progress so far.
+
 | Day | Puzzle | Part 1 | Part 2 |
 | :-: | :----- | :----: | :----: |
 |  1  | [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐ | ⭐ |
