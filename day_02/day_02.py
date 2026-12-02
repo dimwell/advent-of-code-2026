@@ -34,23 +34,12 @@ def sort_max(line: str) -> str:
 
     return max_line
 
-def part1(filename: str) -> None:
+def main(filename: str) -> None:
     with open(filename, 'r', encoding='utf-8') as f:
         for line in f:
             line = line.strip()
-            steps_total = traverse(line)
-            print(f'Part 1 => {steps_total} steps')
-
-def part2(filename: str) -> None:
-    with open(filename, 'r', encoding='utf-8') as f:
-        for line in f:
-            line = line.strip()
-            steps_total = traverse(sort_max(line))
-            print(f'Part 2 => {steps_total} steps')
+            print(f'Part 1 => {traverse(line)} steps')
+            print(f'Part 2 => {traverse(sort_max(line))} steps')
 
 if __name__ == '__main__':
-    # part1('example1.txt')
-    part1('input.txt')
-
-    # part2('example2.txt')
-    part2('input.txt')
+    main('input.txt')
