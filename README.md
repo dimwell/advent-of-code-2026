@@ -10,7 +10,7 @@ I'm doing this just for fun, so some of my solutions will probably be a bit mess
 | Day | Puzzle | Part 1 | Part 2 |
 | :-: | :----- | :----: | :----: |
 |  1  | [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)           | ⭐ | ⭐ |
-|  2  | [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ |
+|  2  | [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ |
 |  3  | Day 3: TBD |  |  |
 |  4  | Day 4: TBD |  |  |
 |  5  | Day 5: TBD |  |  |
