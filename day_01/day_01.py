@@ -9,11 +9,10 @@ def main() -> None:
             n = int(line.strip())
             data[n] = data.get(n, 0) + 1
 
-    sorted_data = dict(sorted(data.items(), key=lambda item: item[1], reverse=True))
-    keys = list(sorted_data.keys())
+    sorted_data = sorted(data, key=data.get, reverse=True)
 
-    a,b,c = keys[:3]
-    x,y,z = keys[-3:]
+    a,b,c = sorted_data[:3]
+    x,y,z = sorted_data[-3:]
 
     ans1 = a * b * c
     ans2 = x * y * z
