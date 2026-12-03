@@ -1,0 +1,23 @@
+# Example Answers
+
+## Part 1 Examples:
+ 1 example_p1_1.txt
+ 1 example_p1_2.txt
+ 1 example_p1_3.txt
+ 1 example_p1_4.txt
+ 2 example_p1_5.txt
+ 2 example_p1_6.txt
+ 2 example_p1_7.txt
+ 2 example_p1_8.txt
+ 5 example_p1_9.txt
+30 example_p1_10.txt
+
+## Part 2 Examples:
+  1 example_p2_1.txt
+  1 example_p2_2.txt
+  1 example_p2_3.txt
+  1 example_p2_4.txt
+  6 example_p2_5.txt
+  6 example_p2_6.txt
+  5 example_p2_7.txt
+196 example_p2_8.txt
