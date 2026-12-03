@@ -1,30 +1,32 @@
 #!/usr/bin/env python3
 ''' Advent of Code 2026 - Day 3 '''
 
-debug = False
+import logging
+
+logger = logging.getLogger(__name__)
 
 def find1(grid: list, r: int, c: int, w: int, h: int) -> int:
     count = 0
 
-    if debug: print(f'\n> starting: r={r}, c={c}, h={h}, w={w}')
+    logger.debug('starting: r=%d, c=%d, h=%d, w=%d', r, c, h, w)
 
     # grow the square down and right until it hits the bottom or right wall
     for n in range(1, min(h-r, w-c)):
-        if debug: print(f'> checking: r={r}, c={c} len={n}')
+        logger.debug('checking: r=%d, c=%d len=%d', r, c, n)
 
         # check across and down for other corners
         v = [grid[r][c], grid[r+n][c], grid[r][c+n], grid[r+n][c+n]]
-        if debug: print(*v)
+        logger.debug('corners: %s', ' '.join(v))
         if '.' in v:
             continue
 
-        if debug: print(f'>    found: r={r}, c={c} len={n}')
+        logger.debug('found: r=%d, c=%d len=%d', r, c, n)
         count += 1
 
     return count
 
 def find2(grid: list, r: int, c: int, w: int, h: int) -> int:
-    if debug: print(f'\n> starting at loc: r={r}, c={c}')
+    logger.debug('starting at loc: r=%d, c=%d', r, c)
 
     # check grid-aligned squares from this start point.
     # we get this for free from part 1. :)
@@ -36,12 +38,12 @@ def find2(grid: list, r: int, c: int, w: int, h: int) -> int:
         for c2 in range(c+1, w):
             if grid[r2][c2] != '#':
                 continue
-            if debug: print(f'> found candidate: r={r}, c={c}, r2={r2}, c2={c2}')
+            logger.debug('found candidate: r=%d, c=%d, r2=%d, c2=%d', r, c, r2, c2)
 
             # calculate offset from starting point to candidate.
             dr = r2-r
             dc = c2-c
-            if debug: print(f'dr={dr}, dc={dc}')
+            logger.debug('dr=%d, dc=%d', dr, dc)
 
             corners = [
                 (r, c),
@@ -49,17 +51,17 @@ def find2(grid: list, r: int, c: int, w: int, h: int) -> int:
                 (r+dr+dc, c+dc-dr), # move down and left from there
                 (r+dc, c-dr),       # move up and left from there
             ]
-            if debug: print(corners)
+            logger.debug('corners: %s', corners)
 
             # make sure we're still on the map in all cases
             if not all(0 <= cr < h and 0 <= cc < w for cr, cc in corners):
-                if debug: print('> out of bounds.')
+                logger.debug('out of bounds.')
                 continue
 
             if '.' in [grid[cr][cc] for cr, cc in corners]:
                 continue
 
-            if debug: print(f'*** FOUND SQUARE!')
+            logger.debug('*** FOUND SQUARE!')
             count += 1
 
     return count
@@ -89,6 +91,8 @@ def part2(filename: str) -> None:
     solve(filename, find2, 'Part 2')
 
 if __name__ == '__main__':
+    # change to logging.DEBUG to see the trace output
+    logging.basicConfig(level=logging.INFO, format='%(levelname)s %(funcName)s: %(message)s')
 
     # for i in range(1,11,1):
     #     part1(f'example_p1_{i}.txt')
