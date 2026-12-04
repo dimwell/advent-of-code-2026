@@ -2,7 +2,6 @@
 ''' Advent of Code 2026 - Day 3 '''
 
 import logging
-
 logger = logging.getLogger(__name__)
 
 def find1(grid: list, r: int, c: int, w: int, h: int) -> int:
