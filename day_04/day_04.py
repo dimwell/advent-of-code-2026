@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-''' Advent of Code 2026 - Day 4 '''
+''' 
+  Advent of Code 2026 - Day 4 
+  WARNING: This works for the specific provided input, but it fails as a general solution.
+'''
 
 import itertools
 import fnmatch
