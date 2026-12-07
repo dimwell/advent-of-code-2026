@@ -17,7 +17,7 @@ Advent of Code features 12 days of puzzles, from December 1st through December 1
 |  4  | [Day  4: Perilous Pier](https://adventofcode.com/2026/day/4)        | ⭐ | ⭐ |
 |  5  | [Day  5: Rhythmic Factory](https://adventofcode.com/2026/day/5)     | ⭐ | ⭐ |
 |  6  | [Day  6: Obscured Airfield](https://adventofcode.com/2026/day/6)    | ⭐ | ⭐ |
-|  7  | [Day  7: Lava Flows](https://adventofcode.com/2026/day/7)           | ⭐ |    |
+|  7  | [Day  7: Lava Flows](https://adventofcode.com/2026/day/7)           | ⭐ | ⭐ |
 |  8  | [Day  8: TBD](https://adventofcode.com/2026/day/8)                  |    |    |
 |  9  | [Day  9: TBD](https://adventofcode.com/2026/day/9)                  |    |    |
 | 10  | [Day 10: TBD](https://adventofcode.com/2026/day/10)                 |    |    |
