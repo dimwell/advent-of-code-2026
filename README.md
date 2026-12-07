@@ -15,8 +15,8 @@ Advent of Code features 12 days of puzzles, from December 1st through December 1
 |  2  | [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ |
 |  3  | [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3)         | ⭐ | ⭐ |
 |  4  | [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4)        | ⭐ | ⭐ |
-|  5  | Day 5: TBD |  |  |
-|  6  | Day 6: TBD |  |  |
+|  5  | [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/4)     | ⭐ | ⭐ |
+|  6  | [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/4)    | ⭐ | ⭐ |
 |  7  | Day 7: TBD |  |  |
 |  8  | Day 8: TBD |  |  |
 |  9  | Day 9: TBD |  |  |
