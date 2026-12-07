@@ -2,6 +2,7 @@
 ''' Advent of Code 2026 - Day 7 '''
 
 from enum import Enum
+import z3
 
 class Location_Type(Enum):
     IS_AT = 1
@@ -166,8 +167,70 @@ def part1(filename: str) -> None:
         print(f'Part 1 => {ans}')
 
 def part2(filename: str) -> None:
-    pass
+    with open(filename, 'r', encoding='utf-8') as f:
+        lines = [line.strip() for line in f.readlines()]
+
+    locations = dict()
+    solver = z3.Solver()
+    # thanks to r/adventofcode for the z3 tip.
+    
+    def get(n):
+            if n not in locations:
+                locations[n] = (z3.Real(f'{n}_x'), z3.Real(f'{n}_y'))
+            return locations[n]
+
+    for line in lines:
+        if 'is at' in line:
+            parts = line.split(' ')
+            
+            name = parts[0]
+            loc = parts[3].split(',')
+            x = int(loc[0])
+            y = int(loc[1])
+            
+            node = get(name)
+            solver.add(node[0] == x) # node x
+            solver.add(node[1] == y) # node y
+
+        elif 'between' in line:
+            parts = line.split(' ')
+
+            node  = get(parts[0])
+            start = get(parts[3])
+            end   = get(parts[5])
+            
+            solver.add(node[0] == ((start[0] + end[0]) / 2)) # node x
+            solver.add(node[1] == ((start[1] + end[1]) / 2)) # node y
+
+        elif 'from' in line and 'is' in line:
+            parts = line.split(' ')
+            name = parts[0]
+
+            offset = parts[2].split(',')
+            xoff = int(offset[0])
+            yoff = int(offset[1])
+
+            node  = get(parts[0])
+            start = get(parts[4])
+
+            solver.add(node[0] == (start[0] + xoff)) # node x
+            solver.add(node[1] == (start[1] + yoff)) # node y
+
+        else:
+            # error in input parsing!
+            assert False
+
+    # we just set up a huge set of linear equations.
+    # ... and now we're going to let z3 solve it.
+    assert solver.check() == z3.sat
+    model = solver.model()
+
+    Xx, Xy = get('X')
+    print(f'Part 2 => {model.evaluate(Xx)}, {model.evaluate(Xy)}')
 
 if __name__ == '__main__':
-    part1('example.txt')
-    part1('input.txt')
+    #part1('example.txt')
+    #part1('input.txt')
+
+    # part2('example.txt')
+    part2('input.txt')
