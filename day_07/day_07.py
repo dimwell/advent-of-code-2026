@@ -3,6 +3,7 @@
 
 from enum import Enum
 import z3
+from collections import defaultdict
 
 class Location_Type(Enum):
     IS_AT = 1
@@ -166,7 +167,7 @@ def part1(filename: str) -> None:
         ans = all_locs['X'].get_loc()
         print(f'Part 1 => {ans}')
 
-def part2(filename: str) -> None:
+def part2(filename: str, target: str) -> None:
     with open(filename, 'r', encoding='utf-8') as f:
         lines = [line.strip() for line in f.readlines()]
 
@@ -180,39 +181,40 @@ def part2(filename: str) -> None:
             return locations[n]
 
     for line in lines:
+        parts = line.split(' ')
+        node = get(parts[0])
+        
         if 'is at' in line:
             parts = line.split(' ')
             
-            name = parts[0]
             loc = parts[3].split(',')
             x = int(loc[0])
             y = int(loc[1])
             
-            node = get(name)
+            node = get(parts[0])
             solver.add(node[0] == x) # node x
             solver.add(node[1] == y) # node y
 
         elif 'between' in line:
             parts = line.split(' ')
 
-            node  = get(parts[0])
             start = get(parts[3])
             end   = get(parts[5])
-            
+
+            node  = get(parts[0])
             solver.add(node[0] == ((start[0] + end[0]) / 2)) # node x
             solver.add(node[1] == ((start[1] + end[1]) / 2)) # node y
 
         elif 'from' in line and 'is' in line:
             parts = line.split(' ')
-            name = parts[0]
+
+            start = get(parts[4])
 
             offset = parts[2].split(',')
             xoff = int(offset[0])
             yoff = int(offset[1])
 
             node  = get(parts[0])
-            start = get(parts[4])
-
             solver.add(node[0] == (start[0] + xoff)) # node x
             solver.add(node[1] == (start[1] + yoff)) # node y
 
@@ -225,12 +227,48 @@ def part2(filename: str) -> None:
     assert solver.check() == z3.sat
     model = solver.model()
 
-    Xx, Xy = get('X')
-    print(f'Part 2 => {model.evaluate(Xx)}, {model.evaluate(Xy)}')
+    ans_x, ans_y = get(target)
+    print(f'Part 2 => {target} found at {model.evaluate(ans_x)}, {model.evaluate(ans_y)} in {filename}')
+
+def part2_v2(filename: str) -> None:
+    with open(filename) as f:
+        lines = f.read().strip().split('\n')
+
+    solver = z3.Solver()
+    ps = defaultdict(lambda: (z3.FreshReal(),z3.FreshReal()))
+
+    for line in lines:
+        match line.split():
+            case [name, _, _, coord]:
+                x, y = map(int, coord.split(','))
+
+            case [name, _, coord, _, base]:
+                dx, dy = map(int, coord.split(","))
+                bx, by = ps[base]
+                x, y = bx + dx, by + dy
+
+            case [name, _, _, first, _, second]:
+                ax, ay = ps[first]
+                bx, by = ps[second]
+                x, y = (ax + bx) / 2, (ay + by) / 2
+
+        px, py = ps[name]
+        solver.add(px == x, py == y)
+
+    solver.check()
+    model = solver.model()
+    for name in ("SHOVEL", "X"):
+        print(filename, name, *(model[coord] for coord in ps[name]))
+            
 
 if __name__ == '__main__':
-    #part1('example.txt')
-    #part1('input.txt')
+    # part1('example.txt')
+    # part1('input.txt')
 
-    # part2('example.txt')
-    part2('input.txt')
+    # part2('example.txt', 'SHOVEL')
+    # part2('input.txt', 'SHOVEL')
+    # part2('input.txt', 'X')
+
+    part2_v2('example.txt')
+    part2_v2('input.txt')
+    
