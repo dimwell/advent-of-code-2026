@@ -13,28 +13,29 @@ def get_pwd(filename: str, start_offset: int) -> str:
 
     big_start = start + start_offset
 
-    # find and return the nth char in the extended string
-    # this is based on triangular numbers 
+    seed_len = len(seed)
+
+    # find and return the char at position pos (1-based) in the extended string
+    # this is based on triangular numbers
     # https://en.wikipedia.org/wiki/triangular_number
-    def f(n):
-        if n <= len(seed):
+    def char_at(pos):
+        if pos <= seed_len:
             # -1 offset because python is 0-based
-            return seed[n-1]
-        
-        k = (1 + isqrt(8 * (n - len(seed)) - 1)) // 2
-        
-        # adjust for the reversal pattern in every extension
-        j = n - (len(seed) + (k*(k-1))//2)
+            return seed[pos-1]
 
-        # make it recursive. this lets you trace the value at the given location, 
+        # which extension step added this position
+        step = (1 + isqrt(8 * (pos - seed_len) - 1)) // 2
+
+        # position within that step's block (1..step)
+        offset = pos - (seed_len + (step*(step-1))//2)
+
+        # block `step` copied positions step..2*step-1 in reverse,
+        # so offset maps back to 2*step - offset.
+        # make it recursive. this lets you trace the value at the given location,
         # through each reversal and extension, back to the original seed.
-        return f(2*k-j)
-    
-    pwd = []
-    for i in range(length):
-        pwd.append(f(big_start+i))
+        return char_at(2*step - offset)
 
-    return ''.join(pwd)
+    return ''.join(char_at(big_start + i) for i in range(length))
 
 if __name__ == '__main__':
 
