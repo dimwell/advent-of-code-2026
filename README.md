@@ -19,7 +19,7 @@ Advent of Code features 12 days of puzzles, from December 1st through December 1
 |  6  | [Day  6: Obscured Airfield](https://adventofcode.com/2026/day/6)    | ⭐ | ⭐ |
 |  7  | [Day  7: Lava Flows](https://adventofcode.com/2026/day/7)           | ⭐ | ⭐ |
 |  8  | [Day  8: Word Pass](https://adventofcode.com/2026/day/8)            | ⭐ | ⭐ |
-|  9  | [Day  9: TBD](https://adventofcode.com/2026/day/9)                  | x | x |
+|  9  | [Day  9: Peaceful Parlor](https://adventofcode.com/2026/day/9)      | ⭐ | x |
 | 10  | [Day 10: TBD](https://adventofcode.com/2026/day/10)                 | x | x |
 | 11  | [Day 11: TBD](https://adventofcode.com/2026/day/11)                 | x | x |
 | 12  | [Day 12: TBD](https://adventofcode.com/2026/day/12)                 | x | x |
